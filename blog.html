@@ -21,12 +21,14 @@ const POSTS = [
   {
     date: "2026-12-28",   // year-month-day
     title: "My first post",
+    url: "posts/my-first-post.html",
     text: `Write your post here.
 You can use as many lines as you like.`
   },
   {
     date: "2026-11-15",
     title: "Example from November",
+    url: "posts/example-from-november.html",
     text: `Replace this with something you did that month.`
   }
 ];
@@ -48,7 +50,9 @@ let lastMonth = "";
   const month = day.toLocaleDateString("en-US", { month: "long", year: "numeric" });
   const box = add("article", "");
   box.className = "item";
-  add("h3", p.title, box);
+  const heading = add("h3", "", box);
+  const link = add("a", p.title, heading);
+  link.href = p.url;
   add("div", day.toLocaleDateString("en-US", { month: "short", day: "numeric" }), box).className = "soft";
   add("p", p.text, box).className = "post";
 });

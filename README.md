@@ -37,9 +37,12 @@ In `blog.html`, paste right after `const POSTS = [`:
 {
   date: "2027-01-10",
   title: "Post title",
+  url: "posts/post-title.html",
   text: `Write the post here.`
 },
 ```
+
+Create the linked page in `posts/` as well. Copy one of the existing post pages and update its title, date and content.
 
 Shortcut: https://th3alcnatr23.github.io/blog.html?edit, then **+ Add a post**.
 
