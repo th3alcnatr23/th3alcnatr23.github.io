@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <strong id="brand"></strong>
+  <div><a href="about.html">About</a><a href="highlights.html">Highlights</a><a href="projects.html">Projects</a><a href="certifications.html">Certifications</a><a href="blog.html" aria-current="page">Blog</a></div>
+</header>
+<main id="blog"><h1>Blog</h1><p class="links"><a id="addPost" hidden>+ Add a post</a></p></main>
+
+<script>
+const MY_NAME = "Your Name";
+
+/* ===== YOUR POSTS: copy a block to add one. Order doesn't matter. ===== */
+const POSTS = [
+  {
+    date: "2026-12-28",   // year-month-day
+    title: "My first post",
+    text: `Write your post here.
+You can use as many lines as you like.`
+  },
+  {
+    date: "2026-11-15",
+    title: "Example from November",
+    text: `Replace this with something you did that month.`
+  }
+];
+
+/* ===== You don't need to change anything below ===== */
+const blog = document.getElementById("blog");
+function add(tag, text, parent = blog){
+  const el = document.createElement(tag);
+  el.textContent = text;
+  parent.appendChild(el);
+  return el;
+}
+document.getElementById("brand").textContent = MY_NAME;
+document.title = MY_NAME + " | Blog";
+
+let lastMonth = "";
+[...POSTS].sort((a, b) => b.date.localeCompare(a.date)).forEach(p => {
+  const day = new Date(p.date + "T00:00");
+  const month = day.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+  const box = add("article", "");
+  box.className = "item";
+  add("h3", p.title, box);
+  add("div", day.toLocaleDateString("en-US", { month: "short", day: "numeric" }), box).className = "soft";
+  add("p", p.text, box).className = "post";
+});
+</script>
+<script>
+// Open blog.html?edit to see the button. Only your GitHub login can save changes.
+if (location.search === "?edit") {
+  const user = location.hostname.split(".")[0];
+  const button = document.getElementById("addPost");
+  button.href = `https://github.com/${user}/${user}.github.io/edit/main/blog.html`;
+  button.hidden = false;
+}
+</script>
+</body>
+</html>
