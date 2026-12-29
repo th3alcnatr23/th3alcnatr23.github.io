@@ -11,7 +11,6 @@ This is a second paragraph.`,
   links: [
     { label: "LinkedIn(Soon)", url: "https://www.linkedin.com/in/your-username" },
     { label: "GitHub",   url: "https://github.com/th3alcnatr23" },
-    { label: "Email", url: "aleyou999@gmail.com" },
     { label: "Discord: th3alcnatr23" }   // no url, so it's plain text
   ],
   // Highlights: the first three show on the home page, so put your best first
