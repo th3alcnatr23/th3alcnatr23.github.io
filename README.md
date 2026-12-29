@@ -1,2 +1,2 @@
 # th3alcnatr23.github.io
-hi
+Just a website about me
