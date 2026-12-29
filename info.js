@@ -1,6 +1,6 @@
 /* ===== YOUR INFO: edit only the text inside the "quotes" ===== */
 const ME = {
-  name: "Alexander Young",
+  name: "Alexander",
   photo: "",   // e.g. "me.jpg", uploaded next to this file
   headline: "Interested in Computer Science | Cybersecurity & Networking",
   about: "One or two short sentences about you.",
